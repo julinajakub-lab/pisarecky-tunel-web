@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pisárecký tunel</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="TemplateData/icon-192.png">
+  <link rel="apple-touch-icon" href="TemplateData/icon-180.png">
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="unity-canvas" tabindex="-1" aria-label="Pisárecký tunel"></canvas>
+    <div id="cover">
+      <div class="card">
+        <h1>Pisárecký tunel</h1>
+        <p id="message" aria-live="polite">Načítám tunel…</p>
+        <div id="loading">
+          <progress id="progress" max="100" value="0" aria-label="Načítám tunel…"></progress>
+          <output id="percentage">0 %</output>
+        </div>
+        <button id="play" hidden>Klepni a hraj</button>
+        <button id="reload" hidden>Obnovit</button>
+      </div>
+      <small id="build-id">811b463 · 2026-12-05 10:44 UTC</small>
+    </div>
+    <div id="rotate">Otoč telefon na výšku.</div>
+    <output id="diagnostics" hidden></output>
+  </main>
+  <script src="TemplateData/tunel.js"></script>
+  <script>
+    const build = "Build/";
+    startTunel(build + "0359c9d5888e8ef21fb2d106ce557453.loader.js", {
+      arguments: [],
+      dataUrl: build + "313e32917b040d6afbd56fedd8959f4a.data.unityweb",
+      frameworkUrl: build + "47e7437730d0457c211919c7334be5cf.framework.js.unityweb",
+      codeUrl: build + "162df49cac505001dd2ce363583acadf.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Jakub",
+      productName: "Pisárecký tunel",
+      productVersion: "0.2.0",
+      matchWebGLToCanvasSize: true,
+      autoSyncPersistentDataPath: true,
+    });
+  </script>
+</body>
+</html>
